@@ -1,0 +1,23 @@
+<form class="row g-2 align-items-end mb-4" (ngSubmit)="addItem(nombre.value, descripcion.value)">
+  <div class="col-md-4">
+    <label class="form-label">Nombre</label>
+    <input #nombre type="text" class="form-control" placeholder="Ej: RxJS">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Descripción</label>
+    <input #descripcion type="text" class="form-control" placeholder="Ej: Programación reactiva">
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-success w-100" type="submit">Agregar</button>
+  </div>
+</form>
+
+<ul class="list-group">
+  <li class="list-group-item d-flex justify-content-between align-items-start" *ngFor="let item of items; let i = index; trackBy: trackByIndex">
+    <div class="ms-2 me-auto">
+      <div class="fw-bold">{{ item.nombre }}</div>
+      {{ item.descripcion }}
+    </div>
+    <button class="btn btn-sm btn-outline-danger" (click)="removeItem(item.id)">Eliminar</button>
+  </li>
+</ul>
